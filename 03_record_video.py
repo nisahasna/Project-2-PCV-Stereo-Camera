@@ -1,16 +1,3 @@
-"""
-LANGKAH 3 - Rekam video stereo (disimpan side-by-side: kiri | kanan).
-
-Kontrol:
-  r : mulai / berhenti merekam
-  q : keluar
-
-PENTING saat merekam:
-  1. Mulai rekam saat scene KOSONG (~3 detik) -> untuk belajar background.
-  2. Lalu masuk, berdiri tegak SELURUH badan terlihat (kepala s.d. kaki),
-     pegang objek menghadap kamera, diam beberapa detik.
-  3. Rekam beberapa jarak (mis. 150, 200, 250 cm) - bisa 1 video per jarak.
-"""
 import os
 import time
 

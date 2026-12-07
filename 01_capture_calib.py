@@ -1,15 +1,3 @@
-"""
-LANGKAH 1 - Ambil gambar chessboard (pasangan kiri & kanan) dari kamera stereo.
-
-Kontrol:
-  SPASI : simpan pasangan gambar (hanya jika chessboard terdeteksi di KEDUA kamera)
-  a     : toggle auto-capture (simpan otomatis tiap 2 detik)
-  d     : matikan/nyalakan deteksi chessboard (untuk cek apakah lag karena deteksi)
-  q     : keluar
-
-Target: 20-30 pasangan dari berbagai posisi (tengah, pojok, dekat, jauh) dan
-kemiringan (miring kiri/kanan/atas/bawah ~30 derajat).
-"""
 import os
 import time
 
@@ -20,7 +8,7 @@ from stereo_utils import open_camera, read_camera, release, fit_width, put_text,
 
 FLAGS = cv2.CALIB_CB_ADAPTIVE_THRESH + cv2.CALIB_CB_NORMALIZE_IMAGE + cv2.CALIB_CB_FAST_CHECK
 PREVIEW_W = 640
-DETECT_W = 400   # deteksi di gambar kecil supaya preview tidak macet
+DETECT_W = 400   
 
 
 def detect_preview(img, detect=True):

@@ -1,18 +1,3 @@
-"""
-LANGKAH AWAL - Cek tipe kamera stereo di lab (tanpa memotong gambar).
-
-Pemakaian:
-  python 00_check_camera.py            -> cari semua kamera yang terdeteksi (index 0..4)
-  python 00_check_camera.py 1          -> tampilkan frame MENTAH kamera index 1
-  python 00_check_camera.py 1 2560 720 -> sekaligus minta resolusi 2560x720
-
-Cara membaca hasil:
-  - 1 jendela berisi 2 pemandangan yang hampir sama berdampingan (kiri|kanan),
-    resolusi lebar (mis. 2560x720, 1280x480, 3840x1080)  -> CAMERA_MODE = "sbs"
-  - Tiap index hanya berisi 1 pemandangan, dan ada 2 index yang aktif
-    (mis. index 1 dan 2)                                    -> CAMERA_MODE = "dual"
-Kontrol: q = keluar
-"""
 import sys
 
 import cv2

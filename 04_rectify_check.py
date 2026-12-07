@@ -1,14 +1,3 @@
-"""
-LANGKAH 4 - Tunjukkan hasil rektifikasi pada VIDEO.
-Klik titik mana saja di gambar -> garis horizontal digambar di kedua gambar,
-sehingga terlihat titik yang sama berada di baris yang sama.
-
-Pemakaian:
-  python 04_rectify_check.py data/videos/stereo_xxx.avi
-  python 04_rectify_check.py data/videos/stereo_xxx.avi --frame 120
-Kontrol: slider "Frame" = pilih frame, klik kiri = tambah garis, c = hapus garis,
-         s = simpan gambar, q = keluar
-"""
 import argparse
 import os
 

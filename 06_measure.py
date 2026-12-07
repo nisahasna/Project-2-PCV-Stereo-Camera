@@ -1,23 +1,3 @@
-"""
-LANGKAH 6 - Program utama: ukur jarak, tinggi orang, dan ukuran objek dari VIDEO stereo.
-Sekaligus menampilkan FPS dan membandingkan dengan metode SINGLE CAMERA.
-
-Pemakaian:
-  python 06_measure.py data/videos/stereo_xxx.avi
-  python 06_measure.py data/videos/stereo_xxx.avi --no-display   (lebih cepat)
-  python 06_measure.py camera        (LIVE langsung dari kamera stereo, untuk demo)
-Kontrol: SPASI = pause, q = berhenti
-
-Output:
-  output/<nama>_result.mp4   video hasil anotasi (untuk demo & README)
-  output/<nama>_log.csv      nilai tiap frame
-  output/<nama>_eval.md      tabel evaluasi vs ukuran asli (copy ke README)
-
-Prinsip:
-  disparity d (pixel)  ->  Z = f * B / d             (jarak, cm)
-  ukuran pixel s       ->  S = s * Z / f             (ukuran asli, cm)
-  Single camera tidak punya d -> Z harus diasumsikan (ASSUMED_DISTANCE_CM).
-"""
 import argparse
 import csv
 import os
@@ -82,7 +62,6 @@ def fmt(v, unit="cm"):
     return "-" if v is None else f"{v:.1f} {unit}"
 
 
-# ------------------------------------------------------------ helper UI
 FONT = cv2.FONT_HERSHEY_DUPLEX
 COL_PERSON = (50, 175, 80)      # hijau formal
 COL_OBJECT = (0, 165, 230)      # kuning-amber formal
@@ -199,17 +178,14 @@ def main():
         if not ok:
             break
 
-        # ---------- 1. rektifikasi + downscale ----------
         rl, rr = rectify(p, left, right)
         sl = cv2.resize(rl, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
         sr = cv2.resize(rr, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
         gl, gr = cv2.cvtColor(sl, cv2.COLOR_BGR2GRAY), cv2.cvtColor(sr, cv2.COLOR_BGR2GRAY)
 
-        # ---------- 2. disparity ----------
         disp = sgbm.compute(gl, gr).astype(np.float32) / 16.0
         disp = cv2.medianBlur(disp, 5)
 
-        # ---------- 3. segmentasi orang (berbasis kedalaman / disparity) ----------
         person_c = None
         if seg_mode == "depth_bg" and idx < C.BG_FRAMES:
             if idx % 2 == 0:
@@ -238,7 +214,6 @@ def main():
             cv2.drawContours(person_mask, [person_c], -1, 255, -1)
             px, py, pw, ph = cv2.boundingRect(person_c)
 
-            # ---------- 4. segmentasi objek (warna HSV, di area dada/tangan orang) ----------
             hsv = cv2.cvtColor(sl, cv2.COLOR_BGR2HSV)
             cmask = cv2.inRange(hsv, lower, upper)
             roi = np.zeros_like(gl)
@@ -251,7 +226,6 @@ def main():
             cmask = cv2.morphologyEx(cmask, cv2.MORPH_CLOSE, K5)
             obj_c = largest_contour(cmask, C.MIN_OBJECT_AREA)
 
-            # ---------- 5. jarak & tinggi orang ----------
             core = cv2.erode(person_mask, K7, iterations=3)   # hindari tepi (disparity noise)
             if obj_c is not None:
                 cv2.drawContours(obj_mask, [obj_c], -1, 255, -1)
@@ -263,7 +237,6 @@ def main():
                 r["person_height"] = ph * z / f_s
             r["mono_person_height"] = ph * C.ASSUMED_DISTANCE_CM / f_s
 
-            # ---------- 6. ukuran objek ----------
             if obj_c is not None:
                 (cx, cy), (rw, rh), ang = cv2.minAreaRect(obj_c)
                 lpx, wpx = max(rw, rh), min(rw, rh)
@@ -286,7 +259,6 @@ def main():
         r["fps"] = fps
         rows.append(r)
 
-        # ---------- 7. tampilan (gambar anotasi di resolusi penuh agar tajam) ----------
         sm = {k: smooth(k, r[k]) for k in fields[2:]}
         vis = rl.copy()
         if p_box is not None:
@@ -371,7 +343,6 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    # ---------- 8. evaluasi ----------
     def stat(key):
         v = np.array([x[key] for x in rows if x[key] is not None], dtype=float)
         return (float(np.median(v)), float(np.std(v))) if v.size else (None, None)

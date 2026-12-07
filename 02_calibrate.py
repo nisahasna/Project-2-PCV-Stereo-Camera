@@ -1,9 +1,3 @@
-"""
-LANGKAH 2 - Kalibrasi tiap kamera (mono) + kalibrasi stereo + rektifikasi.
-
-Input : data/calib/left/*.png & data/calib/right/*.png
-Output: data/stereo_params.npz, output/calib_report.txt, output/rectified_check.png
-"""
 import glob
 import os
 import sys
@@ -66,22 +60,18 @@ def main():
     if len(objpoints) < 10:
         print("[WARNING] Kurang dari 10 pasangan valid, hasil kalibrasi mungkin buruk.")
 
-    # ---------- 1. kalibrasi tiap kamera ----------
     rmsL, K1, D1, rvL, tvL = cv2.calibrateCamera(objpoints, imgL, size, None, None)
     rmsR, K2, D2, rvR, tvR = cv2.calibrateCamera(objpoints, imgR, size, None, None)
     errL = per_view_errors(objpoints, imgL, rvL, tvL, K1, D1)
     errR = per_view_errors(objpoints, imgR, rvR, tvR, K2, D2)
 
-    # ---------- 2. kalibrasi stereo ----------
     res = cv2.stereoCalibrate(objpoints, imgL, imgR, K1, D1, K2, D2, size,
                               criteria=CRITERIA, flags=cv2.CALIB_FIX_INTRINSIC)
     rmsS, K1, D1, K2, D2, R, T, E, F = res[:9]
 
-    # ---------- 3. rektifikasi ----------
     R1, R2, P1, P2, Q, roi1, roi2 = cv2.stereoRectify(
         K1, D1, K2, D2, size, R, T, flags=cv2.CALIB_ZERO_DISPARITY, alpha=0)
 
-    # bukti kuantitatif: selisih baris (y) titik yang sama setelah rektifikasi
     dy_all = []
     for cl, cr in zip(imgL, imgR):
         pl = cv2.undistortPoints(cl, K1, D1, R=R1, P=P1).reshape(-1, 2)
@@ -116,7 +106,6 @@ def main():
     with open(os.path.join(C.OUTPUT_DIR, "calib_report.txt"), "w") as f:
         f.write(report)
 
-    # ---------- 4. gambar bukti rektifikasi ----------
     il = cv2.imread(os.path.join(C.CALIB_DIR, "left", names[0]))
     ir = cv2.imread(os.path.join(C.CALIB_DIR, "right", names[0]))
     m1 = cv2.initUndistortRectifyMap(K1, D1, R1, P1, size, cv2.CV_16SC2)

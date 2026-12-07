@@ -1,10 +1,3 @@
-"""
-LANGKAH 5 - Cari rentang warna HSV objek yang kamu pegang.
-
-Pemakaian: python 05_hsv_tuner.py data/videos/stereo_xxx.avi
-Kontrol : SPASI = pause/play, q = selesai (nilai dicetak, salin ke config.py)
-Tips    : pilih objek berwarna MENCOLOK & beda dari baju/background (mis. kotak hijau/biru).
-"""
 import argparse
 
 import cv2
