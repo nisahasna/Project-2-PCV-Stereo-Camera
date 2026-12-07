@@ -2,7 +2,7 @@
 
 **Mata Kuliah:** Pengolahan Citra dan Video  
 **Nama / NRP:** Anisa Hasna Mufida / 5024241071  
-**Video Demo:** _(tambahkan link YouTube / Google Drive di sini)_
+**Video Demo:** (https://drive.google.com/file/d/1PzUmTyp2SZxDqAIB01KD3rHPNwIMHTeZ/view?usp=sharing)
 
 ---
 
@@ -12,11 +12,11 @@ Program ini bertujuan untuk mengukur **jarak** dan **ukuran sebenarnya (dalam se
 ---
 
 ## 2. Perangkat dan Setup
-- **Kamera:** Stereo camera eksternal lab (terbaca sebagai 2 device kamera terpisah / mode `dual`, resolusi `640 × 480` per kamera, 30 FPS).
-- **Papan Kalibrasi (Chessboard):** Pola `10 × 7` kotak (`9 × 6` *inner corners*) dengan ukuran tiap kotak `2.5 cm × 2.5 cm`.
-- **Subjek:** Mahasiswa dengan tinggi asli `160.0 cm`, berdiri di depan kamera pada jarak referensi sekitar `250.0 cm`.
-- **Objek yang Dipegang:** iPad dengan ukuran asli `25.0 cm × 19.0 cm × 1.0 cm` (Panjang × Lebar × Tebal).
-- **Library:** Python, OpenCV (`cv2`), dan NumPy (`numpy`).
+- **Kamera:** Stereo camera eksternal lab (terbaca sebagai 2 device kamera terpisah / mode dual, resolusi 640 × 480 per kamera, 30 FPS).
+- **Papan Kalibrasi (Chessboard):** Pola 10 × 7 kotak (9 × 6 *inner corners*) dengan ukuran tiap kotak 2.5 cm × 2.5 cm.
+- **Subjek:** Mahasiswa dengan tinggi asli 160.0 cm, berdiri di depan kamera pada jarak referensi sekitar 250.0 cm.
+- **Objek yang Dipegang:** iPad dengan ukuran asli 25.0 cm × 19.0 cm × 1.0 cm (Panjang × Lebar × Tebal).
+- **Library:** Python, OpenCV (cv2), dan NumPy (numpy).
 
 ---
 
