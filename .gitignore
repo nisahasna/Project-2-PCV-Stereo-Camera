@@ -5,3 +5,5 @@ __pycache__/
 # video mentah biasanya > 100 MB (batas GitHub). Upload ke YouTube/Drive, taruh link di README.
 data/videos/*.avi
 output/*.mp4
+
+PANDUAN.md
