@@ -7,14 +7,14 @@ CAM_INDEX_RIGHT = 2
 FRAME_WIDTH = 640
 FRAME_HEIGHT = 480
 
-CAMERA_BACKEND = "dshow"   # "dshow" | "msmf" | "any"
-CAMERA_FOURCC = "MJPG"     # "MJPG" (hemat bandwidth USB) | "YUY2" | None (default kamera)
-CAMERA_FPS = 30            # minta fps ke kamera; None = default
+CAMERA_BACKEND = "dshow"   
+CAMERA_FOURCC = "MJPG"     
+CAMERA_FPS = 30            
 
 SWAP_LR = False
 
 CHESSBOARD_SIZE = (9, 6)
-SQUARE_SIZE_CM = 2.5   # ukur pakai penggaris! satuan cm -> semua hasil jadi cm
+SQUARE_SIZE_CM = 2.5   
 
 CALIB_DIR = "data/calib"              
 PARAMS_FILE = "data/stereo_params.npz"
