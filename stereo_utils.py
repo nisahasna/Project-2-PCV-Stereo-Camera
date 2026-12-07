@@ -1,4 +1,3 @@
-"""Fungsi-fungsi bantu yang dipakai bersama oleh semua script."""
 import threading
 import time
 
@@ -8,7 +7,6 @@ import numpy as np
 import config as C
 
 
-# ----------------------------------------------------------------- kamera
 _BACKENDS = {"dshow": getattr(cv2, "CAP_DSHOW", cv2.CAP_ANY),
              "msmf": getattr(cv2, "CAP_MSMF", cv2.CAP_ANY),
              "any": cv2.CAP_ANY}
@@ -121,7 +119,6 @@ def release(cams):
         c.release()
 
 
-# --------------------------------------------------------- parameter stereo
 def load_params(path=C.PARAMS_FILE):
     data = np.load(path)
     p = {k: data[k] for k in data.files}
@@ -154,7 +151,6 @@ def rectify(p, left, right):
     return l_r, r_r
 
 
-# -------------------------------------------------------------- tampilan
 def draw_hlines(img, step=40, color=(0, 255, 0)):
     out = img.copy()
     for y in range(0, out.shape[0], step):
