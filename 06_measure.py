@@ -62,14 +62,14 @@ def fmt(v, unit="cm"):
     return "-" if v is None else f"{v:.1f} {unit}"
 
 
-FONT = cv2.FONT_HERSHEY_DUPLEX
-COL_PERSON = (50, 175, 80)      # hijau formal
-COL_OBJECT = (0, 165, 230)      # kuning-amber formal
-COL_PANEL_BG = (246, 247, 249)  # latar putih keabuan (formal)
-COL_HDR_BG = (228, 232, 238)    # latar header tabel
-COL_BORDER = (190, 196, 204)    # garis batas tipis
-COL_TEXT = (30, 34, 40)         # teks utama gelap
-COL_MUTED = (95, 102, 112)      # teks keterangan
+FONT = cv2.FONT_HERSHEY_TRIPLEX
+COL_PERSON = (50, 175, 80)      
+COL_OBJECT = (0, 165, 230)      
+COL_PANEL_BG = (246, 247, 249)  
+COL_HDR_BG = (228, 232, 238)    
+COL_BORDER = (190, 196, 204)    
+COL_TEXT = (30, 34, 40)         
+COL_MUTED = (95, 102, 112)      
 
 
 def draw_corners_box(img, x, y, w, h, color, corner=14):
@@ -129,8 +129,8 @@ def main():
 
     p = load_params()
     s = C.PROC_SCALE
-    f_s = p["f"] * s          # focal length pada resolusi proses
-    B = p["B"]                # baseline (cm)
+    f_s = p["f"] * s          
+    B = p["B"]                
     print(f"[INFO] focal={p['f']:.1f}px baseline={B:.2f}cm scale={s}")
 
     live = args.video.lower() == "camera"
@@ -226,7 +226,7 @@ def main():
             cmask = cv2.morphologyEx(cmask, cv2.MORPH_CLOSE, K5)
             obj_c = largest_contour(cmask, C.MIN_OBJECT_AREA)
 
-            core = cv2.erode(person_mask, K7, iterations=3)   # hindari tepi (disparity noise)
+            core = cv2.erode(person_mask, K7, iterations=3)   
             if obj_c is not None:
                 cv2.drawContours(obj_mask, [obj_c], -1, 255, -1)
                 core = cv2.bitwise_and(core, cv2.bitwise_not(cv2.dilate(obj_mask, K7)))
